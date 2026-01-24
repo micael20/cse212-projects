@@ -15,25 +15,29 @@
         _queue.Add(newNode);
     }
 
-    public string Dequeue()
+public string Dequeue()
+{
+    if (_queue.Count == 0)
     {
-        if (_queue.Count == 0) // Verify the queue is not empty
-        {
-            throw new InvalidOperationException("The queue is empty.");
-        }
-
-        // Find the index of the item with the highest priority to remove
-        var highPriorityIndex = 0;
-        for (int index = 1; index < _queue.Count - 1; index++)
-        {
-            if (_queue[index].Priority >= _queue[highPriorityIndex].Priority)
-                highPriorityIndex = index;
-        }
-
-        // Remove and return the item with the highest priority
-        var value = _queue[highPriorityIndex].Value;
-        return value;
+        throw new InvalidOperationException("The queue is empty.");
     }
+
+    var highPriorityIndex = 0;
+    // FIX 1: Changed to < _queue.Count to check the whole list
+    for (int index = 1; index < _queue.Count; index++)
+    {
+        // FIX 2: Changed >= to > to keep the first item found (FIFO)
+        if (_queue[index].Priority > _queue[highPriorityIndex].Priority)
+            highPriorityIndex = index;
+    }
+
+    var value = _queue[highPriorityIndex].Value;
+    //FIX 3: Actually remove the item from the list
+    _queue.RemoveAt(highPriorityIndex);
+
+    return value;
+}
+    
 
     // DO NOT MODIFY THE CODE IN THIS METHOD
     // The graders rely on this method to check if you fixed all the bugs, so changes to it will cause you to lose points.
