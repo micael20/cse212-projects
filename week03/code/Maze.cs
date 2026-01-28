@@ -32,8 +32,11 @@ public class Maze
     /// </summary>
     public void MoveLeft()
     {
-        // FILL IN CODE
+    if (_mazeMap[(_currX, _currY)][0]) _currX -= 1;
+    else throw new InvalidOperationException("Can't go that way!");
     }
+    
+    
 
     /// <summary>
     /// Check to see if you can move right.  If you can, then move.  If you
@@ -41,7 +44,9 @@ public class Maze
     /// </summary>
     public void MoveRight()
     {
-        // FILL IN CODE
+    // Index 1 is Right
+    if (_mazeMap[(_currX, _currY)][1]) _currX += 1;
+    else throw new InvalidOperationException("Can't go that way!");
     }
 
     /// <summary>
@@ -50,7 +55,9 @@ public class Maze
     /// </summary>
     public void MoveUp()
     {
-        // FILL IN CODE
+        // Index 2 is Up
+        if (_mazeMap[(_currX, _currY)][2]) _currY -= 1;
+        else throw new InvalidOperationException("Can't go that way!");
     }
 
     /// <summary>
@@ -59,7 +66,9 @@ public class Maze
     /// </summary>
     public void MoveDown()
     {
-        // FILL IN CODE
+        // Index 3 is Down
+        if (_mazeMap[(_currX, _currY)][3]) _currY += 1;
+        else throw new InvalidOperationException("Can't go that way!");
     }
 
     public string GetStatus()
